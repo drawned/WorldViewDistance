@@ -1,0 +1,43 @@
+package me.drawn.manager;
+
+import me.drawn.config.ConfigManager;
+import me.drawn.config.WorldDistanceSettings;
+import org.bukkit.Bukkit;
+import org.bukkit.World;
+import org.bukkit.entity.Player;
+
+public final class DistanceManager {
+
+    private final ConfigManager config;
+
+    public DistanceManager(ConfigManager config) {
+        this.config = config;
+    }
+
+    public void applyToPlayer(Player player) {
+        WorldDistanceSettings settings = config.getEffectiveSettings(player.getWorld().getName());
+        applySettings(player, settings);
+    }
+
+    public void applyToWorld(World world) {
+        WorldDistanceSettings settings = config.getEffectiveSettings(world.getName());
+        for (Player player : world.getPlayers()) {
+            applySettings(player, settings);
+        }
+    }
+
+    public void applyToAllOnlinePlayers() {
+        for (Player player : Bukkit.getOnlinePlayers()) {
+            applyToPlayer(player);
+        }
+    }
+
+    private void applySettings(Player player, WorldDistanceSettings settings) {
+        if (settings.viewDistance() != null) {
+            player.setViewDistance(settings.viewDistance());
+        }
+        if (settings.simulationDistance() != null) {
+            player.setSimulationDistance(settings.simulationDistance());
+        }
+    }
+}

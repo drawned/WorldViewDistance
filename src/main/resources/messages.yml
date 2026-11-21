@@ -1,0 +1,48 @@
+# WorldViewDistance messages
+# Use & for color codes. Placeholders: %world%, %value%, %view%, %sim%, %type%, %mode%, etc.
+
+prefix: '&6[WVD] &r'
+
+no-permission: '&cYou do not have permission.'
+player-only: '&cThis command can only be used in-game.'
+unknown-subcommand: '&cUnknown subcommand. Type &f/wvd help &cfor help.'
+reload-success: '&aConfiguration reloaded. &7(%worlds% worlds, %players% players updated)'
+unknown-world: '&cWorld not found: &f%world%'
+invalid-distance: '&cInvalid distance: &f%value% &7(min: %min%, max: %max%)'
+invalid-type: '&cInvalid type. Use: &fview&7, &fsimulation&7, or &fboth'
+invalid-mode: '&cInvalid mode. Use: &ftemp&7 or &fperm'
+
+mode-temporary: temporary
+mode-permanent: permanent
+mode-both-layers: temp + perm
+value-default: '&8(server default)'
+value-none: '-'
+
+set-success: '&aSet &f%type% &afor &f%world% &ato &f%value% &7(%mode%)'
+set-both-success: '&aSet &f%world% &a→ view: &f%view%&7, simulation: &f%sim% &7(%mode%)'
+unset-success: '&aRemoved &f%type% &aoverride for &f%world% &7(%mode%)'
+reset-success: '&aReset all settings for &f%world% &7(%mode%)'
+
+info-header: '&6&m--------&r &6%world% &6&m--------'
+info-view: '&7View: &f%value%'
+info-view-default: '&7View: &8(server default)'
+info-simulation: '&7Simulation: &f%value%'
+info-simulation-default: '&7Simulation: &8(server default)'
+info-temp: '&7Temporary override: &f%status%'
+info-temp-active: '&eactive'
+info-temp-none: '&anone'
+info-persisted: '&7Persisted &8→ &7view: %view%&7, sim: %sim%'
+info-server: '&7Server world &8→ &7view: &f%view%&7, sim: &f%sim%'
+
+list-header: '&6Configured worlds (&f%count%&6):'
+list-empty: '&7(no configured worlds — defaults only)'
+list-entry: '&7- &f%world% &8→ &7view: &f%view%&7, sim: &f%sim%'
+list-entry-default: '&7- &f%world% &8→ &7view: &f%view%&7, sim: &f%sim% &8(defaults)'
+
+help-header: '&6&m--------&r &6WorldViewDistance &6&m--------'
+help-reload: '&e/wvd reload &7- Reload config and messages'
+help-info: '&e/wvd info [world] &7- Show distances for a world'
+help-list: '&e/wvd list &7- List configured worlds'
+help-set: '&e/wvd set <world> <view|simulation|both> <value...> [temp|perm] &7- Set distance'
+help-unset: '&e/wvd unset <world> [view|simulation] [temp|perm] &7- Remove override'
+help-reset: '&e/wvd reset <world> [temp|perm] &7- Reset world settings'

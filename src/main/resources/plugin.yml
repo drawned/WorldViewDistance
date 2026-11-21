@@ -1,0 +1,19 @@
+name: WorldViewDistance
+version: '${version}'
+main: me.drawn.WorldViewDistance
+api-version: '1.21'
+folia-supported: true
+description: Per-world view and simulation distance configuration for Folia/Paper.
+authors: [Drawn]
+
+commands:
+  worldviewdistance:
+    description: Manage per-world view and simulation distances.
+    usage: /<command> help
+    aliases: [wvd]
+    permission: worldviewdistance.admin
+
+permissions:
+  worldviewdistance.admin:
+    description: Access to all WorldViewDistance commands.
+    default: op

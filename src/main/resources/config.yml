@@ -1,0 +1,18 @@
+# WorldViewDistance - per-world distance settings
+# view-distance and simulation-distance are optional (omit or use null to skip)
+# Valid values: 3 to 32
+
+defaults:
+  view-distance: null
+  simulation-distance: null
+
+worlds:
+  world:
+    view-distance: 10
+    simulation-distance: 10
+  world_nether:
+    view-distance: 8
+    simulation-distance: 6
+  world_the_end:
+    view-distance: 6
+    simulation-distance: 6
