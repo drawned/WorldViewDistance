@@ -53,7 +53,7 @@ public final class WorldViewDistance extends JavaPlugin {
 
     public ConfigManager getConfigManager() {
         return configManager;
-    } // oe
+    }
 
     public DistanceManager getDistanceManager() {
         return distanceManager;
