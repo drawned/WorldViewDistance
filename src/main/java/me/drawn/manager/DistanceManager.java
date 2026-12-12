@@ -33,11 +33,8 @@ public final class DistanceManager {
     }
 
     private void applySettings(Player player, WorldDistanceSettings settings) {
-        if (settings.viewDistance() != null) {
-            player.setViewDistance(settings.viewDistance());
-        }
-        if (settings.simulationDistance() != null) {
-            player.setSimulationDistance(settings.simulationDistance());
-        }
+        // -1 clears the per-player override so Paper uses this world's own distance.
+        player.setViewDistance(settings.viewDistance() != null ? settings.viewDistance() : -1);
+        player.setSimulationDistance(settings.simulationDistance() != null ? settings.simulationDistance() : -1);
     }
 }
